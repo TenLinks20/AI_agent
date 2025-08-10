@@ -1,0 +1,69 @@
+import unittest
+from functions.get_files_info import get_files_info
+from functions.get_file_content import get_file_content
+
+class TestFunctions(unittest.TestCase):
+#     def test_cur(self):
+#         res = get_files_info("calculator", ".")
+#         print(res)
+#         self.assertEqual(
+#             res, 
+#             """Result for '.' directory:
+# - tests.py: file_size=1342 bytes, is_dir=False
+# - pkg: file_size=4096 bytes, is_dir=True
+# - main.py: file_size=575 bytes, is_dir=False"""
+#         )
+
+#     def test_pkg(self):
+#         res = get_files_info("calculator", "pkg")
+#         print(res)
+#         self.assertEqual(
+#             res,
+#             """Result for 'pkg' directory:
+# - calculator.py: file_size=1737 bytes, is_dir=False
+# - render.py: file_size=766 bytes, is_dir=False"""
+#             )
+        
+#     def test_outside(self):
+#         res = get_files_info("calculator", "/bin")
+#         print(res)
+#         self.assertEqual(
+#             res,
+#             """Result for '/bin' directory:
+# Error: Cannot list "/bin" as it is outside the permitted working directory"""
+#         )
+
+#     def test_parent(self):
+#         res = get_files_info("calculator", "../")
+#         print(res)
+#         self.assertEqual(
+#             res,
+#             """Result for '../' directory:
+# Error: Cannot list "../" as it is outside the permitted working directory"""
+#         )
+
+    def test_main(self):
+        res = get_file_content("calculator", "main.py")
+        print(res)
+        
+    
+    def test_calc(self):
+        res = get_file_content("calculator", "pkg/calculator.py")
+        print(res)
+    
+    def test_bin(self):
+        res = get_file_content("calculator", "/bin/cat")
+        print(res)
+    
+    def test_unk(self):
+        res = get_file_content("calculator", "pkg/does_not_exist.py")
+        print(res)
+
+
+if __name__ == '__main__':
+    unittest.main()
+
+
+    
+        
+    
