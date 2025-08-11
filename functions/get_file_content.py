@@ -12,13 +12,16 @@ def get_file_content(working_directory:str, file_path:str):
     if not os.path.isfile(full_path):
         return f'Error: File not found or is not a regular file: "{file_path}"'
     
-    with open(full_path, "r") as f:
-        text = f.read(MAX_CHAR_LIMIT)
+    try:
+        with open(full_path, "r") as f:
+            text = f.read(MAX_CHAR_LIMIT)
 
-    if len(text) >= MAX_CHAR_LIMIT:
-        text += f'[...File "{file_path}" truncated at 10000 characters]'
+        if len(text) >= MAX_CHAR_LIMIT:
+            text += f'[...File "{file_path}" truncated at 10000 characters]'
 
-    return text
+        return text
+    except Exception as e:
+        return f'Error reading file "{file_path}": {e}'
     
 
     

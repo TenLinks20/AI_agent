@@ -1,6 +1,7 @@
 import unittest
 from functions.get_files_info import get_files_info
 from functions.get_file_content import get_file_content
+from functions.write_file import write_file
 
 class TestFunctions(unittest.TestCase):
 #     def test_cur(self):
@@ -42,21 +43,32 @@ class TestFunctions(unittest.TestCase):
 # Error: Cannot list "../" as it is outside the permitted working directory"""
 #         )
 
-    def test_main(self):
-        res = get_file_content("calculator", "main.py")
-        print(res)
-        
+#     def test_main(self):
+#         res = get_file_content("calculator", "main.py")
+#         print(res)      
     
-    def test_calc(self):
-        res = get_file_content("calculator", "pkg/calculator.py")
+#     def test_calc(self):
+#         res = get_file_content("calculator", "pkg/calculator.py")
+#         print(res)
+    
+#     def test_bin(self):
+#         res = get_file_content("calculator", "/bin/cat")
+#         print(res)
+    
+#     def test_unk(self):
+#         res = get_file_content("calculator", "pkg/does_not_exist.py")
+#         print(res)
+
+    def test_wlorem(self):
+        res = write_file("calculator", "lorem.txt", "wait, this isn't lorem ipsum")
         print(res)
     
-    def test_bin(self):
-        res = get_file_content("calculator", "/bin/cat")
+    def test_w_morelorem(self):
+        res = write_file("calculator", "pkg/morelorem.txt", "lorem ipsum dolor sit amet")
         print(res)
     
-    def test_unk(self):
-        res = get_file_content("calculator", "pkg/does_not_exist.py")
+    def test_w_tmp(self):
+        res = write_file("calculator", "/tmp/temp.txt", "this should not be allowed")
         print(res)
 
 
