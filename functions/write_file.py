@@ -1,4 +1,5 @@
 import os
+from google.genai import types
 
 def write_file(working_directory: str, file_path: str, content):
     full_path = os.path.abspath(
@@ -20,6 +21,20 @@ def write_file(working_directory: str, file_path: str, content):
             return f'Successfully wrote to "{file_path}" ({len(content)} characters written)'
     except Exception as e:
         return f"Error: can't write to '{file_path}': {e}"
+    
+schema_get_files_info = types.FunctionDeclaration(
+    name="write_file",
+    description="write content to the file, constrained to the working directory.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "directory": types.Schema(
+                type=types.Type.STRING,
+                description="The directory to list files from, relative to the working directory. If not provided, lists files in the working directory itself.",
+            ),
+        },
+    ),
+)
         
 
     
