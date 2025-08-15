@@ -3,6 +3,7 @@ import sys
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from config import MAX_ITERATIONS
 from functions.references import available_functions
 from functions.call_function import call_function
 
@@ -28,22 +29,34 @@ All paths you provide should be relative to the working directory. You do not ne
                 tools=[available_functions], system_instruction=system_prompt
             )
         )
+    
+    
+    for candidate in response.candidates:
+        messages.append(candidate.content)
+
     print("---------------")
     if response.function_calls:
         for function_call_part in response.function_calls:
             output = call_function(function_call_part, verbose)
+            messages.append(
+                types.Content(
+                    role="user",
+                    parts=output.parts
+                )
+            )
             if not output.parts and not output.parts[0].function_response.response:
-                raise Exception("there is no response")
+                raise ValueError("there is no response")
             if verbose:
                 print(f"-> {output.parts[0].function_response.response}")
 
     else:
-        print("Response:")
-        print(response.text)
-
-    if verbose:
-        print(f"Prompt tokens: {response.usage_metadata.prompt_token_count}")
-        print(f"Response tokens: {response.usage_metadata.candidates_token_count}")
+        final_output = ""
+        if verbose:
+            final_output += f"Prompt tokens: {response.usage_metadata.prompt_token_count}\n"
+            final_output += f"Response tokens: {response.usage_metadata.candidates_token_count}\n"
+        final_output += "Response:\n" + response.text
+        return final_output
+        
 
 
 def main():
@@ -60,10 +73,24 @@ def main():
     messages = [
         types.Content(role="user", parts=[types.Part(text=user_prompt)]),
     ]
-    if len(sys.argv) == 3 and sys.argv[2] == "--verbose":
-        generate_content(client=client, messages=messages, verbose=True)
-    else:
-        generate_content(client=client, messages=messages)
+
+    
+    for i in range(MAX_ITERATIONS):
+        try:
+            if len(sys.argv) == 3 and sys.argv[2] == "--verbose":
+                result = generate_content(client=client, messages=messages, verbose=True)
+            else:
+                result = generate_content(client=client, messages=messages)
+            
+            if result is not None:
+                print(result)
+                break
+        except ValueError:
+            print(f"No output in iteration {i}")
+            continue
+        except Exception as e:
+            print(f"Error in iteration {i}: {e}")
+
 
 
 if __name__ == "__main__":
